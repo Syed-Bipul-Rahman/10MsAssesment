@@ -169,14 +169,14 @@ class _NoticeList extends ConsumerWidget {
   }
 
   static Future<void> _refresh(BuildContext context, WidgetRef ref) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final message = context.tr(LocaleKeys.feedback_refresh_failed);
+    final snack = _RetrySnack.of(context, LocaleKeys.feedback_refresh_failed);
     final ok = await ref.read(noticesControllerProvider.notifier).refresh();
-    if (!ok) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(message)));
-    }
+    if (ok) return;
+    snack.show(
+      onRetry: () {
+        if (context.mounted) _refresh(context, ref);
+      },
+    );
   }
 
   static Future<void> _copyLink(BuildContext context, String url) async {
@@ -232,7 +232,7 @@ class _ErrorView extends ConsumerWidget {
   }
 }
 
-/// A "couldn't save" snackbar with Retry. Its text is resolved before the
+/// A failure snackbar (refresh or save) with Retry. Its text is resolved before the
 /// save starts, so no BuildContext is used after the await.
 class _RetrySnack {
   const _RetrySnack(this._messenger, this._message, this._retryLabel);
@@ -248,12 +248,19 @@ class _RetrySnack {
   final String _message;
   final String _retryLabel;
 
+  /// Long enough to read the message and reach Retry.
+  static const displayDuration = Duration(seconds: 8);
+
   void show({required VoidCallback onRetry}) => _messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         content: Text(_message),
-        duration: const Duration(seconds: 5),
+        duration: displayDuration,
+        // Keep the snackbar for its full duration even when the action is
+        // present (newer Flutter versions keep it otherwise).
+        persist: false,
+        showCloseIcon: true,
         action: SnackBarAction(label: _retryLabel, onPressed: onRetry),
       ),
     );

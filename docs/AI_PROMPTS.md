@@ -33,6 +33,27 @@ the screenshots and video.
 
 > run on both simulator and connected android phone
 
+### Prompt 4
+
+> is it ready to sent them?
+
+### Prompt 5
+
+> yes rename bundle id and push, also change launcher icon and app icon because currently showing old launching image
+
+Renamed the app to `com.bipul.notice101` on iOS and Android, and replaced
+the old app's icon and splash with a Notice 101 bell, generated with
+`flutter_launcher_icons` and `flutter_native_splash`.
+
+### Prompt 6
+
+> in their screen example they show a snackbar with retry button. but our failed snackbar dont have it. can you work for it. and the snackbar delay should be more than currently it have.
+
+The save failures already had Retry. The pull-to-refresh failure did not,
+so it now uses the same Retry snackbar. Failure snackbars stay up for 8 s
+and have a close button. A snackbar with an action no longer closes on its
+own in current Flutter, so `persist: false` is set to keep the timer.
+
 ---
 
 ## What I reviewed and fixed
