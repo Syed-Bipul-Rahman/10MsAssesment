@@ -19,6 +19,8 @@ back to unread and a snackbar offers Retry.
 |---|---|---|
 | ![](docs/screenshots/05_all_caught_up.png) | ![](docs/screenshots/06_bangla_dark.png) | ![](docs/screenshots/09_recovered.png) |
 
+Android phone screenshots of the same screens: [`docs/screenshots/android/`](docs/screenshots/android/)
+
 Screen recording (27 s, iPhone 17 simulator): [`docs/demo_ios.mp4`](docs/demo_ios.mp4)
 
 ## How to run
