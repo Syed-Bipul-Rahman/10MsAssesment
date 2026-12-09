@@ -1,0 +1,88 @@
+{
+  "app_title": "Notice 101",
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new_badge": "New",
+    "state_unread": "Unread",
+    "state_read": "Read",
+    "unread_count": {
+      "zero": "No unread notices",
+      "one": "{} unread notice",
+      "other": "{} unread notices"
+    },
+    "tap_to_open": "Double tap to open",
+    "tap_to_close": "Double tap to close",
+    "attachment": "Attachment",
+    "link_copied": "Link copied"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": {
+      "one": "{} min ago",
+      "other": "{} min ago"
+    },
+    "hours_ago": {
+      "one": "{} h ago",
+      "other": "{} h ago"
+    },
+    "yesterday": "Yesterday"
+  },
+  "empty": {
+    "none_title": "No notices yet",
+    "none_message": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_message": "There are no unread notices right now.",
+    "category_title": "Nothing here yet",
+    "category_message": "There are no notices in this category."
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "offline": "Check your connection and try again.",
+    "server": "Something went wrong on our side. Please try again.",
+    "retry": "Retry"
+  },
+  "feedback": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't refresh. Showing your saved notices.",
+    "retry": "RETRY"
+  },
+  "menu": {
+    "more": "More options",
+    "language": "Language",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "debug_tools": "Mock API switches"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "debug": {
+    "title": "Mock API switches",
+    "subtitle": "Debug builds only. Each failure happens once, then turns itself off.",
+    "fail_next_load": "Fail the next load",
+    "fail_next_load_hint": "The next GET /notices answers 500",
+    "fail_next_save": "Fail the next save",
+    "fail_next_save_hint": "The next mark-as-read call answers 500",
+    "serve_empty": "Serve an empty list",
+    "serve_empty_hint": "GET /notices answers with no notices until turned off",
+    "reload": "Reload notices",
+    "reload_hint": "Start over with skeletons, like a fresh app start"
+  }
+}

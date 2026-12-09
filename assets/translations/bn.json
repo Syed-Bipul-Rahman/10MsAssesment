@@ -1,0 +1,88 @@
+{
+  "app_title": "নোটিশ ১০১",
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পঠিত করুন",
+    "new_badge": "নতুন",
+    "state_unread": "অপঠিত",
+    "state_read": "পঠিত",
+    "unread_count": {
+      "zero": "কোনো অপঠিত নোটিশ নেই",
+      "one": "{}টি অপঠিত নোটিশ",
+      "other": "{}টি অপঠিত নোটিশ"
+    },
+    "tap_to_open": "খুলতে দুবার ট্যাপ করুন",
+    "tap_to_close": "বন্ধ করতে দুবার ট্যাপ করুন",
+    "attachment": "সংযুক্তি",
+    "link_copied": "লিংক কপি হয়েছে"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": {
+      "one": "{} মিনিট আগে",
+      "other": "{} মিনিট আগে"
+    },
+    "hours_ago": {
+      "one": "{} ঘণ্টা আগে",
+      "other": "{} ঘণ্টা আগে"
+    },
+    "yesterday": "গতকাল"
+  },
+  "empty": {
+    "none_title": "এখনো কোনো নোটিশ নেই",
+    "none_message": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব পড়া শেষ!",
+    "caught_up_message": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই।",
+    "category_title": "এখানে এখনো কিছু নেই",
+    "category_message": "এই বিভাগে কোনো নোটিশ নেই।"
+  },
+  "error": {
+    "title": "নোটিশ লোড করা যায়নি",
+    "offline": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "server": "আমাদের দিকে একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন"
+  },
+  "feedback": {
+    "mark_read_failed": "পঠিত করা যায়নি",
+    "mark_all_failed": "সব পঠিত করা যায়নি",
+    "refresh_failed": "রিফ্রেশ করা যায়নি। আগের নোটিশগুলো দেখানো হচ্ছে।",
+    "retry": "আবার চেষ্টা"
+  },
+  "menu": {
+    "more": "আরও অপশন",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "theme_system": "সিস্টেম",
+    "theme_light": "লাইট",
+    "theme_dark": "ডার্ক",
+    "debug_tools": "মক API সুইচ"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "debug": {
+    "title": "মক API সুইচ",
+    "subtitle": "শুধু ডিবাগ বিল্ডে। প্রতিটি ব্যর্থতা একবার ঘটে, তারপর নিজে থেকে বন্ধ হয়ে যায়।",
+    "fail_next_load": "পরের লোড ব্যর্থ করুন",
+    "fail_next_load_hint": "পরের GET /notices ৫০০ ফেরত দেবে",
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন",
+    "fail_next_save_hint": "পরের পঠিত-করার কল ৫০০ ফেরত দেবে",
+    "serve_empty": "খালি তালিকা দিন",
+    "serve_empty_hint": "বন্ধ না করা পর্যন্ত GET /notices কোনো নোটিশ দেবে না",
+    "reload": "নোটিশ আবার লোড করুন",
+    "reload_hint": "নতুন করে অ্যাপ চালু করার মতো শুরু থেকে লোড হবে"
+  }
+}
