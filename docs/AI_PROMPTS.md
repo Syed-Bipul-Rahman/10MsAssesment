@@ -1,0 +1,66 @@
+# AI usage log
+
+Tool: **Claude Code** (Anthropic), run in the terminal against this repo.
+
+Below is every prompt I gave, in order, followed by what I checked and
+changed myself.
+
+---
+
+### Prompt 1
+
+> clone https://github.com/Syed-Bipul-Rahman/10MsAssesment/ and convert bloc to provider
+
+The repo actually used GetX, not BLoC, and the AI pointed this out. It
+converted GetX to Provider. That work became irrelevant once I shared the
+brief (which asks for Riverpod), so it's kept only on the local branch
+`archive/provider-migration` and isn't part of this submission.
+
+### Prompt 2
+
+> this project will be our assestsment for a job application. can you setup this project to allign their goal?
+>
+> *[pasted: the 10 Minute School "Junior Product Engineer (Flutter)" job post]*
+>
+> *[attached: `Assessment Brief.pdf`, the Notice 101 brief with wireframes and mock data]*
+
+This produced the app in this repo: the Riverpod/go_router/dio/freezed/
+easy_localization setup, the domain/data/presentation layers, the Dio mock
+API, the theme, the translations, the tests and the scripted demo used for
+the screenshots and video.
+
+### Prompt 3
+
+> run on both simulator and connected android phone
+
+---
+
+## What I reviewed and fixed
+
+I didn't take generated code on trust. Running the tests and the real app
+caught these problems, which were then fixed:
+
+1. **Stale list on Retry.** Riverpod 3 keeps the previous data inside a
+   reload's loading/error states, so "Reload" showed the old list instead of
+   skeletons, and a failed reload never showed the error screen. Found by a
+   unit test (`retry from a loaded list shows skeletons, then the error`).
+   Fixed by having the screen read `unwrapPrevious()`.
+2. **"You're all caught up" never appeared** after opening a notice. The
+   opened notice is deliberately kept visible under the Unread filter, but
+   it stayed open after the filter changed. The opened notice now closes
+   when the filter changes (covered by a test).
+3. **Half-translated screen after switching to Bangla.** `const` widgets
+   using `'key'.tr()` without a `BuildContext` didn't rebuild, so the app bar
+   stayed in English. Switched to `context.tr(...)`, which depends on the
+   locale.
+4. **BuildContext used after `await`** in the snackbar helpers (analyzer
+   lint). Strings are now resolved before the save starts.
+5. **Filter chips not aligned** with the cards (a `Wrap` sized to its
+   content inside a centred `Column`).
+6. **Android build config** was too old for current Flutter (Gradle 8.12,
+   AGP 8.9.1, Kotlin 2.1.0). Bumped to 8.14.1 / 8.11.1 / 2.2.20.
+7. Riverpod 3 **retries failed providers automatically** by default, which
+   would hide the error state. Turned off in `ProviderScope`.
+
+I can explain every file and decision in this repo. The reasoning is in the
+README under "Key decisions".
