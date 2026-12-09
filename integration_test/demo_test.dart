@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -23,7 +25,14 @@ void main() {
     expect(finder, findsWidgets);
   }
 
+  var surfaceConverted = false;
   Future<void> shot(String name) async {
+    // Android needs the Flutter surface turned into an image once before
+    // screenshots can be taken.
+    if (Platform.isAndroid && !surfaceConverted) {
+      await binding.convertFlutterSurfaceToImage();
+      surfaceConverted = true;
+    }
     await pause(400);
     await binding.takeScreenshot(name);
   }
