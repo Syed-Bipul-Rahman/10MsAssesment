@@ -1,4 +1,4 @@
-package com.task.flutter.flutter_task
+package com.bipul.notice101
 
 import io.flutter.embedding.android.FlutterActivity
 
