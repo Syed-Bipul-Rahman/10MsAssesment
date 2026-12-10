@@ -46,7 +46,7 @@ Checks:
 ```bash
 flutter analyze                     # no issues
 dart format --set-exit-if-changed lib test integration_test
-flutter test                        # 19 unit tests
+flutter test                        # 19 unit + 11 layout tests
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/demo_test.dart -d DEVICE_ID   # demo + screenshots
 ```
@@ -133,6 +133,19 @@ turns itself off. Nothing fails at random.
   label, a bold title and a stronger border, while read cards fade back.
   Cards report their expanded state and read/unread to screen readers, and
   the badge reads "6 unread notices".
+- **Responsive layout.** On tablets and desktops the list, chips, skeletons
+  and snackbars share one centred 720 px column, but the scroll area stays
+  full width so scrolling and pull to refresh work anywhere. The chips sit
+  on one row that scrolls sideways instead of wrapping, and "Mark all read"
+  becomes an icon when the app bar is too narrow for the current text size.
+  Widget tests render the screen on a small phone, a phone in landscape, a
+  tablet and a desktop at 1x and 2x text (and Bangla at 2x) and fail on any
+  overflow.
+- **Performance.** Start-up runs SharedPreferences, translations and date
+  data in parallel. Number and date formatters are cached per language
+  rather than rebuilt for every card. The skeleton pulse is a single
+  `FadeTransition`, so it repaints without rebuilding, and the "Mark all
+  read" button only rebuilds when the unread count crosses zero.
 
 ## What I cut
 
@@ -140,10 +153,10 @@ turns itself off. Nothing fails at random.
   no "mark unread" endpoint, and inventing one felt out of scope.
 - **Opening attachment links.** The chip copies the link instead, to avoid
   adding `url_launcher` for fictional URLs.
-- **Widget/golden tests.** The 19 unit tests cover the logic (optimistic
-  update, rollback, double tap, mark-all partial rollback, persistence across
-  restart, failure mapping), and the integration test drives the real UI end
-  to end.
+- **Golden tests.** The 19 unit tests cover the logic (optimistic update,
+  rollback, double tap, mark-all partial rollback, persistence across
+  restart, failure mapping), the layout tests cover screen sizes and text
+  scale, and the integration test drives the real UI end to end.
 
 ## With more time
 
@@ -175,7 +188,7 @@ lib/
     presentation/                controllers, screen, widgets
 assets/mock/notices.json         12 bilingual notices
 assets/translations/{en,bn}.json
-test/                            unit tests (data + controller)
+test/                            unit tests (data + controller) and layout tests
 integration_test/demo_test.dart  scripted demo that captures the screenshots
 ```
 

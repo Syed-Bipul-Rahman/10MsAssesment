@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/locale_keys.g.dart';
+import '../../../../core/layout/responsive.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/entities/notice_failure.dart';
@@ -64,11 +65,18 @@ class _MarkAllReadButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final unread = ref.watch(unreadCountProvider);
-    return TextButton(
-      onPressed: unread == 0 ? null : () => _markAllRead(context, ref),
-      child: Text(context.tr(LocaleKeys.notices_mark_all_read)),
-    );
+    final hasUnread = ref.watch(unreadCountProvider.select((n) => n > 0));
+    final onPressed = hasUnread ? () => _markAllRead(context, ref) : null;
+    final label = context.tr(LocaleKeys.notices_mark_all_read);
+
+    if (context.prefersCompactActions) {
+      return IconButton(
+        onPressed: onPressed,
+        tooltip: label,
+        icon: const Icon(Icons.done_all_rounded),
+      );
+    }
+    return TextButton(onPressed: onPressed, child: Text(label));
   }
 
   static Future<void> _markAllRead(BuildContext context, WidgetRef ref) async {
@@ -92,8 +100,6 @@ class _NoticeList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final spacing = context.spacing;
-
     if (feed.notices.isEmpty) {
       return RefreshIndicator(
         onRefresh: () => _refresh(context, ref),
@@ -109,39 +115,46 @@ class _NoticeList extends ConsumerWidget {
     final filter = ref.watch(selectedNoticeFilterProvider);
     final expandedId = ref.watch(expandedNoticeIdProvider);
 
-    return Column(
-      children: [
-        const NoticeFilterBar(),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: () => _refresh(context, ref),
-            child: notices.isEmpty
-                ? _FilterEmptyView(filter: filter)
-                : ListView.separated(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
-                      spacing.lg,
-                      spacing.xs,
-                      spacing.lg,
-                      spacing.xl,
-                    ),
-                    itemCount: notices.length,
-                    separatorBuilder: (_, _) => SizedBox(height: spacing.sm),
-                    itemBuilder: (context, index) {
-                      final notice = notices[index];
-                      return NoticeCard(
-                        key: ValueKey(notice.id),
-                        notice: notice,
-                        serverTime: feed.serverTime,
-                        expanded: notice.id == expandedId,
-                        onTap: () => _open(context, ref, notice),
-                        onAttachmentTap: (url) => _copyLink(context, url),
-                      );
-                    },
-                  ),
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final gutter = context.contentGutter(constraints.maxWidth);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            NoticeFilterBar(gutter: gutter),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => _refresh(context, ref),
+                child: notices.isEmpty
+                    ? _FilterEmptyView(filter: filter)
+                    : ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: EdgeInsets.fromLTRB(
+                          gutter,
+                          context.spacing.xs,
+                          gutter,
+                          context.spacing.xl,
+                        ),
+                        itemCount: notices.length,
+                        separatorBuilder: (_, _) =>
+                            SizedBox(height: context.spacing.sm),
+                        itemBuilder: (context, index) {
+                          final notice = notices[index];
+                          return NoticeCard(
+                            key: ValueKey(notice.id),
+                            notice: notice,
+                            serverTime: feed.serverTime,
+                            expanded: notice.id == expandedId,
+                            onTap: () => _open(context, ref, notice),
+                            onAttachmentTap: (url) => _copyLink(context, url),
+                          );
+                        },
+                      ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -182,10 +195,11 @@ class _NoticeList extends ConsumerWidget {
   static Future<void> _copyLink(BuildContext context, String url) async {
     final messenger = ScaffoldMessenger.of(context);
     final message = context.tr(LocaleKeys.notices_link_copied);
+    final width = context.snackBarWidth;
     await Clipboard.setData(ClipboardData(text: url));
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(SnackBar(content: Text(message), width: width));
   }
 }
 
@@ -235,20 +249,26 @@ class _ErrorView extends ConsumerWidget {
 /// A failure snackbar (refresh or save) with Retry. Its text is resolved before the
 /// save starts, so no BuildContext is used after the await.
 class _RetrySnack {
-  const _RetrySnack(this._messenger, this._message, this._retryLabel);
+  const _RetrySnack(
+    this._messenger,
+    this._message,
+    this._retryLabel,
+    this._width,
+  );
 
   factory _RetrySnack.of(BuildContext context, String messageKey) =>
       _RetrySnack(
         ScaffoldMessenger.of(context),
         context.tr(messageKey),
         context.tr(LocaleKeys.feedback_retry),
+        context.snackBarWidth,
       );
 
   final ScaffoldMessengerState _messenger;
   final String _message;
   final String _retryLabel;
+  final double? _width;
 
-  /// Long enough to read the message and reach Retry.
   static const displayDuration = Duration(seconds: 8);
 
   void show({required VoidCallback onRetry}) => _messenger
@@ -256,9 +276,9 @@ class _RetrySnack {
     ..showSnackBar(
       SnackBar(
         content: Text(_message),
+        width: _width,
         duration: displayDuration,
-        // Keep the snackbar for its full duration even when the action is
-        // present (newer Flutter versions keep it otherwise).
+        // Snackbars with an action never time out unless persist is false.
         persist: false,
         showCloseIcon: true,
         action: SnackBarAction(label: _retryLabel, onPressed: onRetry),

@@ -8,7 +8,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../controllers/notice_view_state.dart';
 
 class NoticeFilterBar extends ConsumerWidget {
-  const NoticeFilterBar({super.key});
+  const NoticeFilterBar({super.key, required this.gutter});
+
+  final double gutter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -16,32 +18,24 @@ class NoticeFilterBar extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
     final spacing = context.spacing;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        spacing.lg,
-        spacing.xs,
-        spacing.lg,
-        spacing.sm,
-      ),
-      child: SizedBox(
-        width: double.infinity,
-        child: Wrap(
-          spacing: spacing.sm,
-          runSpacing: spacing.sm,
-          children: [
-            for (final filter in NoticeFilter.values)
-              ChoiceChip(
-                label: filter == NoticeFilter.unread
-                    ? _UnreadLabel(count: unread, selected: selected == filter)
-                    : Text(_label(context, filter)),
-                selected: selected == filter,
-                visualDensity: VisualDensity.compact,
-                onSelected: (_) => ref
-                    .read(selectedNoticeFilterProvider.notifier)
-                    .select(filter),
-              ),
-          ],
-        ),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.fromLTRB(gutter, spacing.xs, gutter, spacing.sm),
+      child: Row(
+        spacing: spacing.sm,
+        children: [
+          for (final filter in NoticeFilter.values)
+            ChoiceChip(
+              label: filter == NoticeFilter.unread
+                  ? _UnreadLabel(count: unread, selected: selected == filter)
+                  : Text(_label(context, filter)),
+              selected: selected == filter,
+              visualDensity: VisualDensity.compact,
+              onSelected: (_) => ref
+                  .read(selectedNoticeFilterProvider.notifier)
+                  .select(filter),
+            ),
+        ],
       ),
     );
   }

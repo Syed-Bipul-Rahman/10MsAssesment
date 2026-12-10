@@ -82,7 +82,12 @@ void main() {
     // 4. Unread filter, then Mark all read gives "You're all caught up".
     await tester.tap(find.text('Unread'));
     await pause();
-    await tester.tap(find.text('Mark all read'));
+    final markAllText = find.text('Mark all read');
+    await tester.tap(
+      markAllText.evaluate().isNotEmpty
+          ? markAllText
+          : find.byTooltip('Mark all read'),
+    );
     await waitFor(tester, find.text("You're all caught up"));
     await pause(900);
     await shot('05_all_caught_up');

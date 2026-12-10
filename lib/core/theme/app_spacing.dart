@@ -15,6 +15,8 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     this.radiusSm = 8,
     this.radiusMd = 12,
     this.radiusPill = 999,
+    this.contentMaxWidth = 720,
+    this.messageMaxWidth = 420,
   });
 
   final double xxs;
@@ -27,6 +29,12 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double radiusSm;
   final double radiusMd;
   final double radiusPill;
+
+  /// Widest the notice column grows on tablets and desktops.
+  final double contentMaxWidth;
+
+  /// Widest a centred empty or error message grows.
+  final double messageMaxWidth;
 
   @override
   AppSpacing copyWith() => this;

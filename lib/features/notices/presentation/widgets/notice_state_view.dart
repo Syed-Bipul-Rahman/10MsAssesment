@@ -42,48 +42,53 @@ class NoticeStateView extends StatelessWidget {
                 horizontal: spacing.xxl,
                 vertical: spacing.xl,
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isError
-                          ? context.noticeColors.errorTile
-                          : context.noticeColors.iconTile,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: spacing.messageMaxWidth),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: isError
+                            ? context.noticeColors.errorTile
+                            : context.noticeColors.iconTile,
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 34,
+                        color: isError
+                            ? scheme.onSurfaceVariant
+                            : scheme.primary,
+                      ),
                     ),
-                    child: Icon(
-                      icon,
-                      size: 34,
-                      color: isError ? scheme.onSurfaceVariant : scheme.primary,
-                    ),
-                  ),
-                  SizedBox(height: spacing.lg),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(height: spacing.xs),
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                  if (actionLabel != null && onAction != null) ...[
                     SizedBox(height: spacing.lg),
-                    FilledButton(
-                      onPressed: onAction,
-                      child: Text(actionLabel!),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
+                    SizedBox(height: spacing.xs),
+                    Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    if (actionLabel != null && onAction != null) ...[
+                      SizedBox(height: spacing.lg),
+                      FilledButton(
+                        onPressed: onAction,
+                        child: Text(actionLabel!),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

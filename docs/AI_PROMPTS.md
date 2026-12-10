@@ -35,9 +35,17 @@ the screenshots and video.
 
 ### Prompt 4
 
-> is it ready to sent them?
+> can you run the app on collected phone?
 
 ### Prompt 5
+
+> ask for allow I will alow it
+
+### Prompt 6
+
+> is it ready to sent them?
+
+### Prompt 7
 
 > yes rename bundle id and push, also change launcher icon and app icon because currently showing old launching image
 
@@ -45,7 +53,11 @@ Renamed the app to `com.bipul.notice101` on iOS and Android, and replaced
 the old app's icon and splash with a Notice 101 bell, generated with
 `flutter_launcher_icons` and `flutter_native_splash`.
 
-### Prompt 6
+### Prompt 8
+
+> give me command to allow. I will run and allow it
+
+### Prompt 9
 
 > in their screen example they show a snackbar with retry button. but our failed snackbar dont have it. can you work for it. and the snackbar delay should be more than currently it have.
 
@@ -53,6 +65,29 @@ The save failures already had Retry. The pull-to-refresh failure did not,
 so it now uses the same Retry snackbar. Failure snackbars stay up for 8 s
 and have a close button. A snackbar with an action no longer closes on its
 own in current Flutter, so `persist: false` is set to keep the timer.
+
+### Prompt 10
+
+> take the recording from the connected android phone
+
+### Prompt 11
+
+> navigation is not looks real. I will record manually and will sent to you . push without recording now. just push with screenshots.
+
+### Prompt 12
+
+> work on optimization and responsivness
+>
+> donot put extra unnecessery comments in any file.
+>
+> follow best practice
+
+Wrote layout tests first (small phone, landscape, tablet, desktop, at 1x
+and 2x text, plus Bangla at 2x). They found an app bar overflow at large
+text, cards stretching to 1568 px on desktop, and chips wrapping onto five
+rows. Fixed with a centred 720 px content column, a sideways-scrolling chip
+row and an icon "Mark all read" on narrow screens. Start-up now runs its
+setup in parallel, and number and date formatters are cached.
 
 ---
 
