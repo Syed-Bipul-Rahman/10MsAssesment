@@ -13,9 +13,11 @@ import 'features/notices/domain/repositories/notice_repository.dart';
 /// back the domain contracts.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await EasyLocalization.ensureInitialized();
-  await initializeDateFormatting();
-  final prefs = await SharedPreferences.getInstance();
+  final (prefs, _, _) = await (
+    SharedPreferences.getInstance(),
+    EasyLocalization.ensureInitialized(),
+    initializeDateFormatting(),
+  ).wait;
 
   runApp(
     EasyLocalization(

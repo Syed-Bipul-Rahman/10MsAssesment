@@ -52,6 +52,15 @@ String relativeTimeLabel(
     );
   }
   if (days == 1) return context.tr(LocaleKeys.time_yesterday);
-  if (days < 7) return DateFormat.E(lang).format(published);
-  return DateFormat.MMMd(lang).format(published);
+  if (days < 7) {
+    return _weekdayFormats
+        .putIfAbsent(lang, () => DateFormat.E(lang))
+        .format(published);
+  }
+  return _dayMonthFormats
+      .putIfAbsent(lang, () => DateFormat.MMMd(lang))
+      .format(published);
 }
+
+final _weekdayFormats = <String, DateFormat>{};
+final _dayMonthFormats = <String, DateFormat>{};
