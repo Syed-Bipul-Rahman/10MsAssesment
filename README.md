@@ -51,6 +51,14 @@ flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/demo_test.dart -d DEVICE_ID   # demo + screenshots
 ```
 
+Frame timings on a device (profile mode; the summary is written to
+`build/integration_response_data.json`):
+
+```bash
+flutter drive --profile --no-dds --driver=test_driver/perf_driver.dart \
+  --target=integration_test/perf_test.dart -d DEVICE_ID
+```
+
 ### Showing each state
 
 | State | How |
@@ -145,7 +153,15 @@ turns itself off. Nothing fails at random.
   data in parallel. Number and date formatters are cached per language
   rather than rebuilt for every card. The skeleton pulse is a single
   `FadeTransition`, so it repaints without rebuilding, and the "Mark all
-  read" button only rebuilds when the unread count crosses zero.
+  read" button only rebuilds when the unread count crosses zero. Read
+  notices dim their icon with translucent colours instead of an `Opacity`
+  layer, which saves an offscreen pass per card.
+- **Measured on a budget phone** (Realme RMX3930, Android 16, profile
+  mode) with `integration_test/perf_test.dart`: scrolling, opening notices
+  and switching filters over 296 frames averaged 2.0 ms build and 8.1 ms
+  raster per frame (90th percentile 3.2 ms and 10.5 ms). Removing the
+  `Opacity` layer cut the 99th percentile raster time from 17.9 ms to
+  14.8 ms.
 
 ## What I cut
 
@@ -190,6 +206,7 @@ assets/mock/notices.json         12 bilingual notices
 assets/translations/{en,bn}.json
 test/                            unit tests (data + controller) and layout tests
 integration_test/demo_test.dart  scripted demo that captures the screenshots
+integration_test/perf_test.dart  frame timing check for scrolling, opening and filtering
 ```
 
 ## AI usage

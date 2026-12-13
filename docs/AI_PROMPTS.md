@@ -89,6 +89,14 @@ rows. Fixed with a centred 720 px content column, a sideways-scrolling chip
 row and an icon "Mark all read" on narrow screens. Start-up now runs its
 setup in parallel, and number and date formatters are cached.
 
+### Prompt 13
+
+> connected
+
+Ran a profile-mode frame timing test on the phone. It pointed at raster
+time, so the `Opacity` on read notice icons was replaced with translucent
+colours, which cut the 99th percentile raster time from 17.9 ms to 14.8 ms.
+
 ---
 
 ## What I reviewed and fixed

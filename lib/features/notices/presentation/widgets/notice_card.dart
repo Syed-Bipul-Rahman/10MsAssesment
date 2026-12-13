@@ -130,24 +130,26 @@ class _CategoryTile extends StatelessWidget {
   final Notice notice;
   final bool muted;
 
+  static const _mutedAlpha = 0.55;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final spacing = context.spacing;
-    return Opacity(
-      opacity: muted ? 0.55 : 1,
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: context.noticeColors.iconTile,
-          borderRadius: BorderRadius.circular(spacing.radiusSm),
-        ),
-        child: Icon(
-          notice.category.icon,
-          size: 22,
-          color: muted ? scheme.onSurfaceVariant : scheme.primary,
-        ),
+    final tile = context.noticeColors.iconTile;
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: muted ? tile.withValues(alpha: tile.a * _mutedAlpha) : tile,
+        borderRadius: BorderRadius.circular(spacing.radiusSm),
+      ),
+      child: Icon(
+        notice.category.icon,
+        size: 22,
+        color: muted
+            ? scheme.onSurfaceVariant.withValues(alpha: _mutedAlpha)
+            : scheme.primary,
       ),
     );
   }
