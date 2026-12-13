@@ -150,6 +150,17 @@ pushed.
 
 > organize the readme.md with given screenshots
 
+### Prompt 10
+
+> currently the video looks like *[screenshot: the README shows the
+> recording only as a `docs/demo_ios.mp4` link]* not rendered like images,
+> we have to render it too.
+
+GitHub doesn't play an MP4 stored in the repo inside a README, it only
+shows a link. Added an animated GIF preview (`docs/demo_ios.gif`, 300 px,
+12 fps, 1.4 MB) made from the same recording. It plays inline like the
+screenshots and links to the full-quality MP4.
+
 ---
 
 ## What I reviewed and fixed
