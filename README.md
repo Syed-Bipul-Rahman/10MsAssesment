@@ -19,7 +19,11 @@ offers Retry.
 |---|---|---|
 | ![](docs/screenshots/05_all_caught_up.png) | ![](docs/screenshots/06_bangla_dark.png) | ![](docs/screenshots/09_recovered.png) |
 
-- Screen recording (31 s): [`docs/demo_ios.mp4`](docs/demo_ios.mp4)
+### Screen recording (31 s)
+
+[![Screen recording](docs/demo_ios.gif)](docs/demo_ios.mp4)
+
+Full-quality video: [`docs/demo_ios.mp4`](docs/demo_ios.mp4)
 
 ## How to run
 
