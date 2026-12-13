@@ -187,6 +187,13 @@ Retook all nine screenshots on the iPhone 17 simulator with the current
 build, covering the three screens and three states in the brief plus "all
 caught up", Bangla dark mode and recovery after Retry.
 
+### Prompt 25
+
+> remove android screenshots and push
+
+Removed the Android screenshot folder (the brief asks for one phone) and
+pushed.
+
 ---
 
 ## What I reviewed and fixed
