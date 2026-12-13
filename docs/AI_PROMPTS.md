@@ -168,6 +168,16 @@ with Retry) and trimmed the silent first 35 seconds off the narrated version.
 
 Removed the narrated walkthrough from the repo. Only the 31-second cut ships.
 
+### Prompt 23
+
+> should we push as it is with current readme.md? I think we have reduce
+> unnecessery data from readme file and we can also exclude some
+> unwanted/unnecessry file from git
+
+Cut the README from 216 to about 130 lines, keeping what the brief asks for
+(how to run, key decisions, what was cut, what's next, AI usage). Removed the
+unused `web/` platform folder, since the app targets iOS and Android only.
+
 ---
 
 ## What I reviewed and fixed
