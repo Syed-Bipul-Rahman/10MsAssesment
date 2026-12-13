@@ -102,7 +102,8 @@ class _NoticeList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (feed.notices.isEmpty) {
       return RefreshIndicator(
-        onRefresh: () => _refresh(context, ref),
+        onRefresh: () =>
+            _refresh(context, ref, hasNotices: feed.notices.isNotEmpty),
         child: NoticeStateView(
           icon: Icons.campaign_outlined,
           title: context.tr(LocaleKeys.empty_none_title),
@@ -124,7 +125,8 @@ class _NoticeList extends ConsumerWidget {
             NoticeFilterBar(gutter: gutter),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () => _refresh(context, ref),
+                onRefresh: () =>
+                    _refresh(context, ref, hasNotices: feed.notices.isNotEmpty),
                 child: notices.isEmpty
                     ? _FilterEmptyView(filter: filter)
                     : ListView.separated(
@@ -181,13 +183,22 @@ class _NoticeList extends ConsumerWidget {
     );
   }
 
-  static Future<void> _refresh(BuildContext context, WidgetRef ref) async {
-    final snack = _RetrySnack.of(context, LocaleKeys.feedback_refresh_failed);
+  static Future<void> _refresh(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool hasNotices,
+  }) async {
+    final snack = _RetrySnack.of(
+      context,
+      hasNotices
+          ? LocaleKeys.feedback_refresh_failed
+          : LocaleKeys.feedback_refresh_failed_empty,
+    );
     final ok = await ref.read(noticesControllerProvider.notifier).refresh();
     if (ok) return;
     snack.show(
       onRetry: () {
-        if (context.mounted) _refresh(context, ref);
+        if (context.mounted) _refresh(context, ref, hasNotices: hasNotices);
       },
     );
   }
@@ -281,6 +292,7 @@ class _RetrySnack {
         // Snackbars with an action never time out unless persist is false.
         persist: false,
         showCloseIcon: true,
+        actionOverflowThreshold: 0.6,
         action: SnackBarAction(label: _retryLabel, onPressed: onRetry),
       ),
     );

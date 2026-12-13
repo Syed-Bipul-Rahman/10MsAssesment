@@ -97,6 +97,24 @@ Ran a profile-mode frame timing test on the phone. It pointed at raster
 time, so the `Opacity` on read notice icons was replaced with translucent
 colours, which cut the 99th percentile raster time from 17.9 ms to 14.8 ms.
 
+### Prompt 14
+
+> now run and test on connected ios
+
+Ran the demo on the iPhone simulator. The real iPhone needs a signing team
+that isn't set up in Xcode yet.
+
+### Prompt 15
+
+> *[screenshot: Bangla, dark mode, empty list, refresh-failed snackbar with
+> Retry on its own row]* is it expected?
+
+Two bugs. The message said "showing your saved notices" when there were
+none, so an empty list now gets its own message. The Bangla Retry label and
+close button took more than a quarter of the width, which pushed Retry onto
+its own row. A higher `actionOverflowThreshold` keeps it inline, and a
+widget test covers both.
+
 ---
 
 ## What I reviewed and fixed

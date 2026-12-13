@@ -46,7 +46,7 @@ Checks:
 ```bash
 flutter analyze                     # no issues
 dart format --set-exit-if-changed lib test integration_test
-flutter test                        # 19 unit + 11 layout tests
+flutter test                        # 19 unit + 12 widget tests
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/demo_test.dart -d DEVICE_ID   # demo + screenshots
 ```

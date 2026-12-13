@@ -45,6 +45,7 @@ abstract class LocaleKeys {
   static const feedback_mark_read_failed = 'feedback.mark_read_failed';
   static const feedback_mark_all_failed = 'feedback.mark_all_failed';
   static const feedback_refresh_failed = 'feedback.refresh_failed';
+  static const feedback_refresh_failed_empty = 'feedback.refresh_failed_empty';
   static const feedback_retry = 'feedback.retry';
   static const feedback = 'feedback';
   static const menu_more = 'menu.more';

@@ -34,6 +34,7 @@ void main() {
     required Size size,
     double textScale = 1,
     Locale locale = const Locale('en'),
+    int noticeCount = 8,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -42,7 +43,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
     final repo = FakeNoticeRepository([
-      for (var i = 0; i < 8; i++) buildNotice('n$i', isRead: i.isOdd),
+      for (var i = 0; i < noticeCount; i++) buildNotice('n$i', isRead: i.isOdd),
     ]);
 
     await tester.runAsync(
@@ -126,5 +127,34 @@ void main() {
         .map((chip) => tester.getTopLeft(find.byWidget(chip)).dy)
         .toSet();
     expect(chipTops, hasLength(1));
+  });
+
+  testWidgets('a failed refresh of an empty list says so, with Retry inline', (
+    tester,
+  ) async {
+    final repo = await pumpScreen(
+      tester,
+      size: const Size(402, 874),
+      locale: const Locale('bn'),
+      noticeCount: 0,
+    );
+    repo.failFetch = true;
+
+    await tester.fling(
+      find.byType(Scrollable).first,
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+
+    final message = find.text('নোটিশ রিফ্রেশ করা যায়নি');
+    final retry = find.text('আবার চেষ্টা');
+    expect(message, findsOneWidget);
+    expect(
+      tester.getCenter(retry).dy,
+      moreOrLessEquals(tester.getCenter(message).dy, epsilon: 4),
+    );
+    await tester.pump(const Duration(seconds: 9));
+    await tester.pumpAndSettle();
   });
 }
