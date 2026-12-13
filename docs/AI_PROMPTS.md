@@ -115,6 +115,59 @@ close button took more than a quarter of the width, which pushed Retry onto
 its own row. A higher `actionOverflowThreshold` keeps it inline, and a
 widget test covers both.
 
+### Prompt 16
+
+> I am going to record a video, is it ready to record video ? if so, tell me
+> from start to end flow while I am recording.
+
+Installed a fresh debug build (the mock API switches are hidden in release)
+and wrote a step-by-step recording script.
+
+### Prompt 17
+
+> I have started recording, laucn again so that I can recordk
+
+Relaunched the app with its data cleared.
+
+### Prompt 18
+
+> on ios simulator
+
+Fresh install and launch on the iPhone simulator.
+
+### Prompt 19
+
+> what if we did provide a recording more than 30s? are they explicitly said
+> must less then 30s recording?
+
+The brief only says "a 30-second screen recording", with no hard limit.
+Suggested staying close to 30 s.
+
+### Prompt 20
+
+> *[path to a 4-minute narrated simulator recording]* here is recoridn, also
+> this contain my voice describing, what we can do now?
+
+Proposed a silent 30-second cut plus the full narrated walkthrough.
+
+### Prompt 21
+
+> there is speech to text in this mac, maybe you have to look at my external
+> drive. and do both, a 30s cut without voice, then the full video, but have
+> to cut some seconds from first where there is no voice or before launch the
+> app.
+
+Transcribed the voice-over with local Whisper to find where it starts, then
+cut a 31-second silent highlight reel (launch with the 5-second skeleton,
+filters, expand, mark read, mark all read, Bangla, dark mode, failed refresh
+with Retry) and trimmed the silent first 35 seconds off the narrated version.
+
+### Prompt 22
+
+> donot attach docs/walkthrough_ios.mp4 just keep 30s
+
+Removed the narrated walkthrough from the repo. Only the 31-second cut ships.
+
 ---
 
 ## What I reviewed and fixed

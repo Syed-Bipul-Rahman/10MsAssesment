@@ -21,7 +21,7 @@ back to unread and a snackbar offers Retry.
 
 Android phone screenshots of the same screens: [`docs/screenshots/android/`](docs/screenshots/android/)
 
-Screen recording (27 s, iPhone 17 simulator): [`docs/demo_ios.mp4`](docs/demo_ios.mp4)
+Screen recording (31 s, iPhone 17 simulator, no sound): [`docs/demo_ios.mp4`](docs/demo_ios.mp4)
 
 ## How to run
 
