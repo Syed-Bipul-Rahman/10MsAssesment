@@ -178,6 +178,15 @@ Cut the README from 216 to about 130 lines, keeping what the brief asks for
 (how to run, key decisions, what was cut, what's next, AI usage). Removed the
 unused `web/` platform folder, since the app targets iOS and Android only.
 
+### Prompt 24
+
+> which screenshorts you have put there? can you take recent screenshots for
+> what they asked for?
+
+Retook all nine screenshots on the iPhone 17 simulator with the current
+build, covering the three screens and three states in the brief plus "all
+caught up", Bangla dark mode and recovery after Retry.
+
 ---
 
 ## What I reviewed and fixed
