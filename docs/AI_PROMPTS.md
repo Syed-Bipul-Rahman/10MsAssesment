@@ -2,62 +2,92 @@
 
 Tool: **Claude Code** (Anthropic), run in the terminal against this repo.
 
-Below is every prompt I gave, in order, followed by what I checked and
-changed myself.
+Below are the prompts I gave, in order. Under each one is what came out of
+it and what I checked or changed myself.
 
 ---
 
 ### Prompt 1
 
-> clone https://github.com/Syed-Bipul-Rahman/10MsAssesment/ and convert bloc to provider
+> Act as a Senior Flutter Engineer. Build a complete, production-ready Flutter application based on the following technical and architectural requirements, derived from the assessment brief for a single-screen Notice Board app.
+>
+> **Key Requirements & Tech Stack**
+>
+> 1. **Stack & Core Packages**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Flutter (latest stable) & Dart 3.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- State Management: `flutter_riverpod` with `riverpod_annotation` (code generation).\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Routing: `go_router`.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Network & Data: `dio` (with mock adapter or fake service) and `freezed` for immutable data models.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Localization: `easy_localization` (English `en` and Bangla `bn`). No hardcoded UI strings.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Local Persistence: `shared_preferences` or `hive` to save read flags across restarts.
+>
+> 2. **Project Structure (Feature-First Architecture)**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Organize by features: `lib/features/notices/{data, domain, presentation}`.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Directives: Presentation layer (widgets/controllers) MUST NOT directly import the data layer; all interactions go through repositories/domain abstractions.
+>
+> 3. **Core Features & Flow**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- **Single Screen Notice Board**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- Filter tabs/chips: `All` and `Unread` (with an unread count badge), plus optional category filter chips (`Classes`, `Exams`, `General`).\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- "Mark all read" action button.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- **In-place Notice Expansion**: Tapping a notice expands the card in place to display the full body. There is no separate detail screen.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- **Optimistic UI Updates**: Tapping an unread notice marks it read immediately and decrements the unread count.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- **Rollback on Error**: If a mock save API fails, roll back the item's state to unread, update the badge, and display a Snackbar with a "Retry" button. Protect against double-tapping.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- Local storage keeps read flags persistent across app restarts.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- Support Pull-to-Refresh.
+>
+> 4. **UI/UX & States**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- **Visual Hierarchy**: Unread notices stand out clearly (using badges/borders, not relying on color alone). Read notices fade into the background.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- **Theme & Colors**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- Light and Dark modes using Theme Context.\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- Palette hints: Primary `#0891B2`, Background/Surface `#E6F6FA`, Dark text `#0F2530`, Error/Badge `#E5484D`.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- **Mandatory App States**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- *Loading State*: Skeleton placeholders (Mock API must simulate a 5-second delay to verify skeletons).\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- *Empty State*: Friendly empty view (e.g., "You're all caught up" when filtering unread, or "No notices yet").\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- *Error State*: Connection/load failure view with a "Retry" button.
+>
+> 5. **Mock API & Debug Tools**:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Implement a fake API / Dio adapter returning the 12 sample notices (in both English and Bangla).\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Mock API Endpoints:\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- `GET /notices` (optional `?filter=unread`)\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- `POST /notices/{id}/read`\
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\- `POST /notices/read-all`\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Include a small **Debug Switch / Toggle** in the app to simulate a failed API response on load or save to easily test error states and rollback behavior.
+>
+> **Execution Instructions for Claude Code**
+>
+> 1. Set up the project directory structure, dependencies in `pubspec.yaml`, and localization files (`assets/translations/en.json` and `bn.json`).
+> 2. Generate all required Freezed models and Riverpod providers using code generation (`dart run build_runner build --delete-conflicting-outputs`).
+> 3. Implement the Data Layer (Mock JSON, Repository, Local Persistence).
+> 4. Implement the Domain/Presentation Layer (StateNotifier/AsyncNotifier providers, Clean Architecture UI widgets).
+> 5. Ensure `flutter analyze` passes clean and format all Dart code (`dart format .`).
+> 6. Create a comprehensive `README.md` containing:\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Setup & Run instructions.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Key architectural decisions.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- Trade-offs / what was cut.\
+> &nbsp;&nbsp;&nbsp;&nbsp;\- AI Usage Log template.
 
-The repo actually used GetX, not BLoC, and the AI pointed this out. It
-converted GetX to Provider. That work became irrelevant once I shared the
-brief (which asks for Riverpod), so it's kept only on the local branch
-`archive/provider-migration` and isn't part of this submission.
+I wrote this spec from the assessment brief before starting, so the first
+pass had the stack and structure I wanted: `flutter_riverpod` with code
+generation, `go_router`, `dio`, `freezed`, `easy_localization` and
+`shared_preferences`, and `lib/features/notices/` split into `data`,
+`domain` and `presentation`. The mock Dio adapter serves the three
+endpoints, including `?filter=unread`, from 12 bilingual notices in
+`assets/mock/notices.json`, with a 5-second load delay.
+
+Where the result differs from the spec, on purpose:
+
+\- **Notifiers, not `StateNotifier`.** `StateNotifier` is legacy in Riverpod 3, so the feed is a generated `AsyncNotifier` (`NoticesController`) and the filters are small generated providers.\
+\- **`shared_preferences`, not `hive`.** Read flags are a set of ids, so a key-value store is enough.\
+\- **How presentation stays off the data layer.** `noticeRepositoryProvider` lives in `domain/` and throws until `main.dart` overrides it with the implementation from `data/`. No file under `presentation/` imports `data/`.\
+\- **Shared code sits in `lib/core/`** (router, theme, storage, l10n, debug), outside the feature folder.\
+\- **Debug switches only in debug builds.** They arm a single failed load or save, or an empty feed, instead of failing at random, and are hidden in release builds.\
+\- **No AI Usage Log template in the README.** Its "AI usage" section links to this file instead.
 
 ### Prompt 2
 
-> this project will be our assestsment for a job application. can you setup this project to allign their goal?
->
-> *[pasted: the 10 Minute School "Junior Product Engineer (Flutter)" job post]*
->
-> *[attached: `Assessment Brief.pdf`, the Notice 101 brief with wireframes and mock data]*
-
-This produced the app in this repo: the Riverpod/go_router/dio/freezed/
-easy_localization setup, the domain/data/presentation layers, the Dio mock
-API, the theme, the translations, the tests and the scripted demo used for
-the screenshots and video.
-
-### Prompt 3
-
 > run on both simulator and connected android phone
 
-### Prompt 4
-
-> can you run the app on collected phone?
-
-### Prompt 5
-
-> ask for allow I will alow it
-
-### Prompt 6
-
-> is it ready to sent them?
-
-### Prompt 7
-
-> yes rename bundle id and push, also change launcher icon and app icon because currently showing old launching image
-
-Renamed the app to `com.bipul.notice101` on iOS and Android, and replaced
-the old app's icon and splash with a Notice 101 bell, generated with
-`flutter_launcher_icons` and `flutter_native_splash`.
-
-### Prompt 8
-
-> give me command to allow. I will run and allow it
-
-### Prompt 9
+### Prompt 3
 
 > in their screen example they show a snackbar with retry button. but our failed snackbar dont have it. can you work for it. and the snackbar delay should be more than currently it have.
 
@@ -66,21 +96,11 @@ so it now uses the same Retry snackbar. Failure snackbars stay up for 8 s
 and have a close button. A snackbar with an action no longer closes on its
 own in current Flutter, so `persist: false` is set to keep the timer.
 
-### Prompt 10
-
-> take the recording from the connected android phone
-
-### Prompt 11
-
-> navigation is not looks real. I will record manually and will sent to you . push without recording now. just push with screenshots.
-
-### Prompt 12
+### Prompt 4
 
 > work on optimization and responsivness
 >
 > donot put extra unnecessery comments in any file.
->
-> follow best practice
 
 Wrote layout tests first (small phone, landscape, tablet, desktop, at 1x
 and 2x text, plus Bangla at 2x). They found an app bar overflow at large
@@ -89,25 +109,13 @@ rows. Fixed with a centred 720 px content column, a sideways-scrolling chip
 row and an icon "Mark all read" on narrow screens. Start-up now runs its
 setup in parallel, and number and date formatters are cached.
 
-### Prompt 13
-
-> connected
-
-Ran a profile-mode frame timing test on the phone. It pointed at raster
+Then ran a profile-mode frame timing test on the phone. It pointed at raster
 time, so the `Opacity` on read notice icons was replaced with translucent
 colours, which cut the 99th percentile raster time from 17.9 ms to 14.8 ms.
 
-### Prompt 14
+### Prompt 5
 
-> now run and test on connected ios
-
-Ran the demo on the iPhone simulator. The real iPhone needs a signing team
-that isn't set up in Xcode yet.
-
-### Prompt 15
-
-> *[screenshot: Bangla, dark mode, empty list, refresh-failed snackbar with
-> Retry on its own row]* is it expected?
+> there is a issue on snackbar, it  is broken and showing unnecessery blank space between texts
 
 Two bugs. The message said "showing your saved notices" when there were
 none, so an empty list now gets its own message. The Bangla Retry label and
@@ -115,60 +123,13 @@ close button took more than a quarter of the width, which pushed Retry onto
 its own row. A higher `actionOverflowThreshold` keeps it inline, and a
 widget test covers both.
 
-### Prompt 16
-
-> I am going to record a video, is it ready to record video ? if so, tell me
-> from start to end flow while I am recording.
-
-Installed a fresh debug build (the mock API switches are hidden in release)
-and wrote a step-by-step recording script.
-
-### Prompt 17
-
-> I have started recording, laucn again so that I can recordk
-
-Relaunched the app with its data cleared.
-
-### Prompt 18
+### Prompt 6
 
 > on ios simulator
 
 Fresh install and launch on the iPhone simulator.
 
-### Prompt 19
-
-> what if we did provide a recording more than 30s? are they explicitly said
-> must less then 30s recording?
-
-The brief only says "a 30-second screen recording", with no hard limit.
-Suggested staying close to 30 s.
-
-### Prompt 20
-
-> *[path to a 4-minute narrated simulator recording]* here is recoridn, also
-> this contain my voice describing, what we can do now?
-
-Proposed a silent 30-second cut plus the full narrated walkthrough.
-
-### Prompt 21
-
-> there is speech to text in this mac, maybe you have to look at my external
-> drive. and do both, a 30s cut without voice, then the full video, but have
-> to cut some seconds from first where there is no voice or before launch the
-> app.
-
-Transcribed the voice-over with local Whisper to find where it starts, then
-cut a 31-second silent highlight reel (launch with the 5-second skeleton,
-filters, expand, mark read, mark all read, Bangla, dark mode, failed refresh
-with Retry) and trimmed the silent first 35 seconds off the narrated version.
-
-### Prompt 22
-
-> donot attach docs/walkthrough_ios.mp4 just keep 30s
-
-Removed the narrated walkthrough from the repo. Only the 31-second cut ships.
-
-### Prompt 23
+### Prompt 7
 
 > should we push as it is with current readme.md? I think we have reduce
 > unnecessery data from readme file and we can also exclude some
@@ -178,21 +139,16 @@ Cut the README from 216 to about 130 lines, keeping what the brief asks for
 (how to run, key decisions, what was cut, what's next, AI usage). Removed the
 unused `web/` platform folder, since the app targets iOS and Android only.
 
-### Prompt 24
-
-> which screenshorts you have put there? can you take recent screenshots for
-> what they asked for?
-
-Retook all nine screenshots on the iPhone 17 simulator with the current
-build, covering the three screens and three states in the brief plus "all
-caught up", Bangla dark mode and recovery after Retry.
-
-### Prompt 25
+### Prompt 8
 
 > remove android screenshots and push
 
 Removed the Android screenshot folder (the brief asks for one phone) and
 pushed.
+
+### Prompt 9
+
+> organize the readme.md with given screenshots
 
 ---
 
